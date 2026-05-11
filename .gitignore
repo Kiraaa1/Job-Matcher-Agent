@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Real secrets and personal data - never commit.
+config.yaml
+seen_jobs.json
+outputs/
+inputs/resume.md
+inputs/experience_summary.md
+
+# Local preview artifacts from preview_email.py.
+preview/
+
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,47 @@
+# Copy this file to config.yaml and fill in your real values.
+# config.yaml is gitignored so secrets never leave your machine.
+
+seek:
+  # Paste your Seek search URL with filters already applied.
+  # Example: https://www.seek.com.au/python-developer-jobs/in-Sydney-NSW?daterange=1&worktype=242
+  search_url: "https://www.seek.com.au/python-jobs/in-All-Sydney-NSW?daterange=3"
+
+firecrawl:
+  api_key: "fc-YOUR_FIRECRAWL_API_KEY"
+
+openai:
+  api_key: "sk-YOUR_OPENAI_API_KEY"
+  model: "gpt-4o"
+
+paths:
+  inputs_dir: "inputs"
+  outputs_dir: "outputs"
+  seen_jobs_file: "seen_jobs.json"
+
+# OpenAI pricing in USD per 1,000,000 tokens. Used for cost reporting only.
+pricing:
+  input: 1.75
+  cached_input: 0.18
+  output: 14.00
+
+# How many top-ranked jobs to generate tailored resume + cover letter for.
+top_n: 5
+
+# Optional cap on how many job-detail pages to scrape per run.
+# Set to 0 (or remove) for no limit.
+max_jobs_per_run: 10
+
+email:
+  enabled: true
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  use_tls: true
+  username: "you@gmail.com"
+  # 16-char Gmail app password from myaccount.google.com/apppasswords.
+  password: "xxxx xxxx xxxx xxxx"
+  sender: "you@gmail.com"
+  recipient: "you@gmail.com"
+  subject_prefix: "[JobMatcher]"
+  # If false, generated resume/cover-letter/report files are deleted from
+  # disk after a successful send. Files are kept if the send fails.
+  keep_local_files: false
